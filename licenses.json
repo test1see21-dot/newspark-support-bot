@@ -1,0 +1,14 @@
+{
+  "_readme": "New Spark license list. Revoke: set active=false. Extend: change expires (ISO 8601 with timezone). Plans: trial | monthly | permanent (permanent ignores expires). allowed_domains: exact host, or *.example.com for subdomains. Changes go live within ~10 minutes (GitHub Pages cache).",
+  "licenses": [
+    {
+      "key": "NS-AWEU-CK4C-YRE4",
+      "client": "New Spark DEMO (public demo, not a client)",
+      "allowed_domains": ["localhost", "127.0.0.1", "test1see21-dot.github.io"],
+      "plan": "trial",
+      "expires": "2026-12-19T23:59:59+03:30",
+      "active": true,
+      "note": "7-day demo key issued 2026-12-12"
+    }
+  ]
+}

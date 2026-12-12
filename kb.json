@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "sample": true,
+    "name": "SAMPLE knowledge base — generic online store (not a real business)",
+    "name_fa": "پایگاه دانش نمونه — فروشگاه اینترنتی فرضی (کسب‌وکار واقعی نیست)",
+    "note": "Replace these entries with the client's real FAQ using admin.html. Prices, times and policies below are illustrative only.",
+    "version": 1,
+    "updated": "2026-12-12"
+  },
+  "entries": [
+    {
+      "id": "hello",
+      "category": "smalltalk",
+      "questions": [
+        "سلام",
+        "سلام وقت بخیر",
+        "درود",
+        "Hello",
+        "Hi there",
+        "Hey"
+      ],
+      "answer": {
+        "fa": "سلام! 👋 من دستیار پشتیبانی فروشگاه نمونه هستم. درباره ارسال، قیمت، پرداخت، مرجوعی یا حساب کاربری بپرسید.",
+        "en": "Hi! 👋 I'm the Sample Shop support assistant. Ask me about shipping, prices, payment, returns or your account."
+      },
+      "keywords": [
+        "سلام",
+        "hello"
+      ]
+    },
+    {
+      "id": "thanks",
+      "category": "smalltalk",
+      "questions": [
+        "ممنون",
+        "خیلی ممنون از راهنمایی",
+        "مرسی",
+        "Thanks",
+        "Thank you so much",
+        "thx"
+      ],
+      "answer": {
+        "fa": "خواهش می‌کنم 🌷 اگر سؤال دیگری داشتید همین‌جا بپرسید.",
+        "en": "You're welcome 🌷 If you have any other question, just ask here."
+      },
+      "keywords": [
+        "ممنون",
+        "thanks"
+      ]
+    },
+    {
+      "id": "shipping-time",
+      "category": "shipping",
+      "questions": [
+        "ارسال سفارش چند روز طول می‌کشد؟",
+        "سفارشم کی می‌رسه؟",
+        "زمان تحویل چقدر است؟",
+        "مدت زمان ارسال",
+        "How long does shipping take?",
+        "When will my order arrive?",
+        "Delivery time"
+      ],
+      "answer": {
+        "fa": "⏱ زمان تحویل:\n• تهران: ۱ تا ۲ روز کاری (پیک)\n• شهرستان‌ها: ۲ تا ۴ روز کاری (پست پیشتاز)\nسفارش‌های ثبت‌شده تا ساعت ۱۴ همان روز ارسال می‌شوند.",
+        "en": "⏱ Delivery time:\n• Tehran: 1–2 business days (courier)\n• Other cities: 2–4 business days (express post)\nOrders placed before 2 pm ship the same day."
+      },
+      "keywords": [
+        "زمان ارسال",
+        "مدت تحویل",
+        "delivery time",
+        "arrive"
+      ]
+    },
+    {
+      "id": "shipping-cost",
+      "category": "shipping",
+      "questions": [
+        "هزینه ارسال چقدر است؟",
+        "ارسال رایگان دارید؟",
+        "هزینه پست چنده",
+        "How much is shipping?",
+        "Do you offer free shipping?",
+        "Shipping cost"
+      ],
+      "answer": {
+        "fa": "🚚 هزینه ارسال در تهران ۶۰ هزار تومان و برای شهرستان‌ها ۸۰ هزار تومان است.\nبرای خریدهای بالای ۱,۰۰۰,۰۰۰ تومان ارسال **رایگان** است.",
+        "en": "🚚 Shipping is 60,000 Toman in Tehran and 80,000 Toman to other cities.\nOrders over 1,000,000 Toman ship **free**."
+      },
+      "keywords": [
+        "هزینه ارسال",
+        "ارسال رایگان",
+        "shipping cost",
+        "free shipping"
+      ]
+    },
+    {
+      "id": "shipping-cities",
+      "category": "shipping",
+      "questions": [
+        "به شهرستان هم ارسال دارید؟",
+        "به همه شهرها ارسال می‌کنید؟",
+        "Do you ship to all cities?",
+        "Can you deliver to my city?"
+      ],
+      "answer": {
+        "fa": "بله ✅ به تمام شهرهای ایران ارسال داریم. در تهران با پیک و در سایر شهرها با پست پیشتاز.",
+        "en": "Yes ✅ we deliver to every city in Iran — by courier in Tehran and by express post elsewhere."
+      },
+      "keywords": [
+        "شهرستان",
+        "همه شهرها",
+        "cities"
+      ]
+    },
+    {
+      "id": "shipping-international",
+      "category": "shipping",
+      "questions": [
+        "به خارج از کشور ارسال دارید؟",
+        "ارسال بین‌المللی",
+        "Do you ship internationally?",
+        "Can I order from abroad?"
+      ],
+      "answer": {
+        "fa": "در حال حاضر فقط داخل ایران ارسال داریم و ارسال بین‌المللی فعال نیست.",
+        "en": "At the moment we only ship within Iran; international shipping is not available yet."
+      },
+      "keywords": [
+        "خارج",
+        "بین‌المللی",
+        "international",
+        "abroad"
+      ]
+    },
+    {
+      "id": "order-tracking",
+      "category": "orders",
+      "questions": [
+        "سفارشم را چطور پیگیری کنم؟",
+        "کد رهگیری مرسوله کجاست؟",
+        "وضعیت سفارش من چیه؟",
+        "How can I track my order?",
+        "Where is my order?",
+        "Order status"
+      ],
+      "answer": {
+        "fa": "📦 بعد از ارسال، کد رهگیری پیامک می‌شود. همچنین از بخش «حساب من ← سفارش‌ها» وضعیت سفارش را ببینید.\nرهگیری پستی: [tracking.post.ir](https://tracking.post.ir)",
+        "en": "📦 Once shipped, you receive the tracking code by SMS. You can also check the status under “My account → Orders”.\nPost tracking: [tracking.post.ir](https://tracking.post.ir)"
+      },
+      "keywords": [
+        "پیگیری سفارش",
+        "کد رهگیری",
+        "track order",
+        "tracking"
+      ]
+    },
+    {
+      "id": "order-cancel",
+      "category": "orders",
+      "questions": [
+        "چطور سفارشم را لغو کنم؟",
+        "می‌خوام سفارش رو کنسل کنم",
+        "Can I cancel my order?",
+        "How do I cancel an order?"
+      ],
+      "answer": {
+        "fa": "تا قبل از ارسال، از بخش «حساب من ← سفارش‌ها» گزینه «لغو سفارش» را بزنید. مبلغ ظرف ۷۲ ساعت کاری به کارت شما برمی‌گردد. اگر سفارش ارسال شده باشد، از روال مرجوعی استفاده کنید.",
+        "en": "Before it ships, open “My account → Orders” and tap “Cancel order”. The amount is refunded to your card within 72 business hours. If it has already shipped, please use the return process."
+      },
+      "keywords": [
+        "لغو سفارش",
+        "کنسل",
+        "cancel order"
+      ]
+    },
+    {
+      "id": "order-change",
+      "category": "orders",
+      "questions": [
+        "چطور آدرس یا محصول سفارش را تغییر بدهم؟",
+        "ویرایش سفارش",
+        "Can I change my order or address?",
+        "Edit my order"
+      ],
+      "answer": {
+        "fa": "اگر سفارش هنوز ارسال نشده، با پشتیبانی تماس بگیرید تا آدرس یا اقلام را تغییر دهیم. بعد از ارسال، امکان تغییر وجود ندارد.",
+        "en": "If the order hasn't shipped yet, contact support and we'll change the address or items. After shipping, changes are no longer possible."
+      },
+      "keywords": [
+        "تغییر سفارش",
+        "ویرایش",
+        "change order",
+        "change address"
+      ]
+    },
+    {
+      "id": "how-to-order",
+      "category": "orders",
+      "questions": [
+        "چطور خرید کنم؟",
+        "چطور سفارش بدم؟",
+        "How do I order?",
+        "مراحل ثبت سفارش",
+        "How do I place an order?",
+        "How to buy from your site?"
+      ],
+      "answer": {
+        "fa": "🛒 محصول را به سبد خرید اضافه کنید ← «تکمیل خرید» ← آدرس و روش ارسال را انتخاب کنید ← پرداخت آنلاین. بلافاصله پیامک تأیید سفارش برایتان ارسال می‌شود.",
+        "en": "🛒 Add the product to your cart → “Checkout” → choose address and shipping method → pay online. You'll get an SMS confirmation right away."
+      },
+      "keywords": [
+        "ثبت سفارش",
+        "خرید",
+        "place order",
+        "buy"
+      ]
+    },
+    {
+      "id": "payment-methods",
+      "category": "payment",
+      "questions": [
+        "روش‌های پرداخت چیست؟",
+        "چطور پرداخت کنم؟",
+        "چطوری پول بدم؟",
+        "با کارت بانکی میشه پرداخت کرد؟",
+        "What payment methods do you accept?",
+        "How can I pay?",
+        "Can I pay by card?"
+      ],
+      "answer": {
+        "fa": "💳 پرداخت آنلاین با تمام کارت‌های عضو شتاب از طریق درگاه امن بانکی انجام می‌شود. پرداخت در محل در تهران هم امکان‌پذیر است.",
+        "en": "💳 Pay online with any Shetab bank card through a secure bank gateway. Cash/card on delivery is also available in Tehran."
+      },
+      "keywords": [
+        "روش پرداخت",
+        "درگاه",
+        "payment methods",
+        "pay"
+      ]
+    },
+    {
+      "id": "payment-cod",
+      "category": "payment",
+      "questions": [
+        "پرداخت در محل دارید؟",
+        "می‌تونم موقع تحویل پول بدم؟",
+        "Do you have cash on delivery?",
+        "Can I pay when the order arrives?"
+      ],
+      "answer": {
+        "fa": "بله، پرداخت در محل (با کارتخوان پیک) فقط برای سفارش‌های داخل تهران فعال است.",
+        "en": "Yes — pay on delivery (with the courier's card reader) is available for orders inside Tehran only."
+      },
+      "keywords": [
+        "پرداخت در محل",
+        "cash on delivery",
+        "cod"
+      ]
+    },
+    {
+      "id": "payment-failed",
+      "category": "payment",
+      "questions": [
+        "پول از حسابم کم شد ولی سفارش ثبت نشد",
+        "پرداخت ناموفق بود",
+        "My payment failed but money was deducted",
+        "Payment error"
+      ],
+      "answer": {
+        "fa": "نگران نباشید 🙏 اگر سفارش ثبت نشده باشد، بانک مبلغ را حداکثر ظرف ۷۲ ساعت به‌صورت خودکار به حساب شما برمی‌گرداند. اگر برنگشت، با شماره پیگیری بانکی با پشتیبانی تماس بگیرید.",
+        "en": "Don't worry 🙏 if the order wasn't registered, the bank automatically returns the amount within 72 hours. If it doesn't, contact support with the bank reference number."
+      },
+      "keywords": [
+        "پرداخت ناموفق",
+        "کسر وجه",
+        "payment failed",
+        "deducted"
+      ]
+    },
+    {
+      "id": "installments",
+      "category": "payment",
+      "questions": [
+        "خرید قسطی دارید؟",
+        "امکان پرداخت اقساطی هست؟",
+        "Do you offer installments?",
+        "Can I pay in installments?"
+      ],
+      "answer": {
+        "fa": "در حال حاضر خرید اقساطی نداریم؛ به‌محض فعال شدن، در سایت اطلاع‌رسانی می‌کنیم.",
+        "en": "We don't offer installment payments at the moment; we'll announce it on the site once available."
+      },
+      "keywords": [
+        "اقساط",
+        "قسطی",
+        "installments"
+      ]
+    },
+    {
+      "id": "prices",
+      "category": "prices",
+      "questions": [
+        "قیمت محصولات به‌روز است؟",
+        "قیمت‌ها چطور است؟",
+        "Are your prices up to date?",
+        "How much do products cost?"
+      ],
+      "answer": {
+        "fa": "قیمت هر محصول در صفحه همان محصول درج شده و به‌صورت روزانه به‌روز می‌شود. قیمت نهایی در سبد خرید (با هزینه ارسال) نمایش داده می‌شود.",
+        "en": "Each product's price is shown on its page and updated daily. The final price (including shipping) is shown in your cart."
+      },
+      "keywords": [
+        "قیمت",
+        "price",
+        "prices"
+      ]
+    },
+    {
+      "id": "discount",
+      "category": "prices",
+      "questions": [
+        "کد تخفیف دارید؟",
+        "کد تخفیف را کجا وارد کنم؟",
+        "Do you have a discount code?",
+        "Where do I enter a coupon?"
+      ],
+      "answer": {
+        "fa": "🎁 کد تخفیف را در صفحه سبد خرید، در کادر «کد تخفیف» وارد کنید. کدهای فعال از طریق خبرنامه و صفحه اینستاگرام اعلام می‌شوند.",
+        "en": "🎁 Enter your code in the “Discount code” box on the cart page. Active codes are announced in our newsletter and on Instagram."
+      },
+      "keywords": [
+        "کد تخفیف",
+        "تخفیف",
+        "coupon",
+        "discount"
+      ]
+    },
+    {
+      "id": "returns-policy",
+      "category": "returns",
+      "questions": [
+        "شرایط مرجوعی کالا چیست؟",
+        "می‌تونم کالا رو پس بدم؟",
+        "چند روز مهلت مرجوعی دارم؟",
+        "What is your return policy?",
+        "Can I return an item?",
+        "How many days do I have to return?"
+      ],
+      "answer": {
+        "fa": "↩️ تا **۷ روز** پس از تحویل می‌توانید کالا را مرجوع کنید، به شرط سالم بودن و داشتن بسته‌بندی اصلی.\nبرای ثبت درخواست: «حساب من ← سفارش‌ها ← درخواست مرجوعی».",
+        "en": "↩️ You can return items within **7 days** of delivery, as long as they are unused and in their original packaging.\nTo request: “My account → Orders → Request return”."
+      },
+      "keywords": [
+        "مرجوعی",
+        "مرجوع",
+        "return policy",
+        "return"
+      ]
+    },
+    {
+      "id": "refund-time",
+      "category": "returns",
+      "questions": [
+        "پول مرجوعی کی برمی‌گرده؟",
+        "بازگشت وجه چقدر طول می‌کشد؟",
+        "When will I get my refund?",
+        "How long does a refund take?"
+      ],
+      "answer": {
+        "fa": "💸 پس از دریافت و بررسی کالای مرجوعی، مبلغ ظرف ۳ تا ۵ روز کاری به همان کارتی که با آن پرداخت کرده‌اید واریز می‌شود.",
+        "en": "💸 After we receive and check the returned item, the money is refunded to the card you paid with within 3–5 business days."
+      },
+      "keywords": [
+        "بازگشت وجه",
+        "بازپرداخت",
+        "refund"
+      ]
+    },
+    {
+      "id": "damaged-item",
+      "category": "returns",
+      "questions": [
+        "کالا خراب به دستم رسید",
+        "محصول معیوب بود چیکار کنم؟",
+        "تعویض کالا",
+        "My item arrived damaged",
+        "I received a broken product",
+        "Can I exchange an item?"
+      ],
+      "answer": {
+        "fa": "متأسفیم 😔 لطفاً ظرف ۲۴ ساعت از تحویل، عکس کالا و بسته‌بندی را برای پشتیبانی بفرستید. هزینه ارسال مجدد و تعویض کالای معیوب با ماست.",
+        "en": "We're sorry 😔 Please send photos of the item and packaging to support within 24 hours of delivery. We cover the shipping and replacement for damaged items."
+      },
+      "keywords": [
+        "معیوب",
+        "خراب",
+        "تعویض",
+        "damaged",
+        "exchange"
+      ]
+    },
+    {
+      "id": "hours",
+      "category": "hours",
+      "questions": [
+        "ساعت کاری پشتیبانی چیست؟",
+        "جمعه‌ها باز هستید؟",
+        "چه ساعتی جواب می‌دید؟",
+        "What are your working hours?",
+        "Are you open on weekends?",
+        "When are you open?"
+      ],
+      "answer": {
+        "fa": "🕘 پشتیبانی تلفنی: شنبه تا چهارشنبه ۹ تا ۱۸ و پنجشنبه ۹ تا ۱۳.\nجمعه‌ها و تعطیلات رسمی تعطیل است — اما همین دستیار ۲۴ ساعته پاسخگوست.",
+        "en": "🕘 Phone support: Saturday–Wednesday 9:00–18:00 and Thursday 9:00–13:00.\nClosed on Fridays and public holidays — but this assistant answers 24/7."
+      },
+      "keywords": [
+        "ساعت کاری",
+        "تعطیل",
+        "working hours",
+        "open"
+      ]
+    },
+    {
+      "id": "contact",
+      "category": "support",
+      "questions": [
+        "چطور با پشتیبانی تماس بگیرم؟",
+        "شماره تماس شما چیه؟",
+        "راه ارتباطی",
+        "How can I contact support?",
+        "What is your phone number?",
+        "Contact customer service"
+      ],
+      "answer": {
+        "fa": "☎️ از دکمه‌های زیر می‌توانید با پشتیبانی در تماس باشید. در ساعات کاری معمولاً کمتر از ۱۵ دقیقه پاسخ می‌دهیم.",
+        "en": "☎️ Use the buttons below to reach our support team. During working hours we usually reply within 15 minutes."
+      },
+      "keywords": [
+        "تماس",
+        "پشتیبانی",
+        "شماره",
+        "contact",
+        "support"
+      ],
+      "showContacts": true
+    },
+    {
+      "id": "human-agent",
+      "category": "support",
+      "questions": [
+        "می‌خوام با اپراتور صحبت کنم",
+        "با یک کارشناس وصلم کن",
+        "I want to talk to a human",
+        "Connect me to an agent"
+      ],
+      "answer": {
+        "fa": "حتماً 🙂 برای صحبت با کارشناس از یکی از راه‌های ارتباطی زیر استفاده کنید.",
+        "en": "Of course 🙂 To talk to a team member, use one of the contact options below."
+      },
+      "keywords": [
+        "اپراتور",
+        "کارشناس",
+        "human",
+        "agent"
+      ],
+      "showContacts": true
+    },
+    {
+      "id": "address",
+      "category": "support",
+      "questions": [
+        "آدرس فروشگاه کجاست؟",
+        "فروشگاه حضوری دارید؟",
+        "Where is your store?",
+        "Do you have a physical shop?"
+      ],
+      "answer": {
+        "fa": "📍 این یک فروشگاه نمونه است و فروش فقط به‌صورت آنلاین انجام می‌شود (در نسخه واقعی، آدرس و نقشه مشتری اینجا قرار می‌گیرد).",
+        "en": "📍 This is a sample shop and sells online only (in the real version, the client's address and map link go here)."
+      },
+      "keywords": [
+        "آدرس",
+        "حضوری",
+        "address",
+        "store location"
+      ]
+    },
+    {
+      "id": "account-register",
+      "category": "account",
+      "questions": [
+        "چطور ثبت‌نام کنم؟",
+        "ساخت حساب کاربری",
+        "برای خرید باید ثبت نام کنم؟",
+        "How do I create an account?",
+        "How to sign up?",
+        "Do I need an account to buy?"
+      ],
+      "answer": {
+        "fa": "👤 روی «ورود / ثبت‌نام» بالای سایت بزنید و شماره موبایل خود را وارد کنید؛ با کد پیامکی حساب شما ساخته می‌شود. خرید بدون ثبت‌نام هم ممکن است، اما پیگیری سفارش با حساب کاربری راحت‌تر است.",
+        "en": "👤 Tap “Login / Sign up” at the top of the site and enter your mobile number; your account is created with an SMS code. You can also check out as a guest, but tracking orders is easier with an account."
+      },
+      "keywords": [
+        "ثبت‌نام",
+        "حساب کاربری",
+        "sign up",
+        "create account"
+      ]
+    },
+    {
+      "id": "account-password",
+      "category": "account",
+      "questions": [
+        "رمز عبورم را فراموش کردم",
+        "نمی‌تونم وارد حسابم بشم",
+        "تغییر رمز",
+        "I forgot my password",
+        "I can't log in",
+        "Reset password"
+      ],
+      "answer": {
+        "fa": "🔐 در صفحه ورود، روی «فراموشی رمز» بزنید و شماره موبایل‌تان را وارد کنید تا کد ورود یک‌بارمصرف پیامک شود. بعد از ورود، از «حساب من ← امنیت» رمز جدید بگذارید.",
+        "en": "🔐 On the login page tap “Forgot password” and enter your mobile number to receive a one-time code by SMS. After logging in, set a new password under “My account → Security”."
+      },
+      "keywords": [
+        "فراموشی رمز",
+        "رمز عبور",
+        "forgot password",
+        "login"
+      ]
+    },
+    {
+      "id": "account-edit",
+      "category": "account",
+      "questions": [
+        "چطور اطلاعات حسابم را ویرایش کنم؟",
+        "تغییر آدرس در پروفایل",
+        "How do I update my profile?",
+        "Change my account details"
+      ],
+      "answer": {
+        "fa": "از «حساب من ← اطلاعات حساب» می‌توانید نام، ایمیل و آدرس‌های ذخیره‌شده را ویرایش کنید.",
+        "en": "Go to “My account → Account details” to edit your name, email and saved addresses."
+      },
+      "keywords": [
+        "ویرایش پروفایل",
+        "اطلاعات حساب",
+        "profile",
+        "account details"
+      ]
+    },
+    {
+      "id": "warranty",
+      "category": "products",
+      "questions": [
+        "کالاها اصل هستند؟",
+        "محصولات گارانتی دارند؟",
+        "Are your products original?",
+        "Do products come with a warranty?"
+      ],
+      "answer": {
+        "fa": "✅ همه کالاها اصل هستند و گارانتی هر محصول (در صورت وجود) در صفحه همان محصول ذکر شده است.",
+        "en": "✅ All products are genuine, and each product's warranty (if any) is listed on its product page."
+      },
+      "keywords": [
+        "اصالت",
+        "گارانتی",
+        "warranty",
+        "original"
+      ]
+    },
+    {
+      "id": "invoice",
+      "category": "orders",
+      "questions": [
+        "فاکتور رسمی می‌دهید؟",
+        "چطور فاکتور خرید بگیرم؟",
+        "Can I get an invoice?",
+        "Do you provide a receipt?"
+      ],
+      "answer": {
+        "fa": "🧾 فاکتور هر سفارش در «حساب من ← سفارش‌ها» قابل دانلود است. برای فاکتور رسمی با کد اقتصادی، قبل از پرداخت در بخش توضیحات سفارش درخواست دهید.",
+        "en": "🧾 Every order's invoice can be downloaded under “My account → Orders”. For an official invoice with tax ID, request it in the order notes before paying."
+      },
+      "keywords": [
+        "فاکتور",
+        "invoice",
+        "receipt"
+      ]
+    }
+  ]
+}

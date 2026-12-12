@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>پنل مدیریت سؤالات | KB Admin — New Spark Support Bot</title>
+<link rel="icon" href="assets/bot-logo.svg">
+<style>
+@font-face{font-family:"Vz";src:url("fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--p:#5B3DF5;--pd:#3F25C9;--ink:#1C1B29;--mut:#6b6880;--line:#e6e3f3;--bg:#f6f5fb;--ok:#14a05a;--bad:#d63b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Vz",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.7}
+header{background:linear-gradient(135deg,#221a4d,var(--pd));color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:18px;font-weight:800;flex:1}header small{opacity:.75;font-weight:400;font-size:12.5px;display:block}
+header a{color:#d8d0ff;font-size:13px}
+.tabs{display:flex;gap:4px;padding:10px 22px 0;flex-wrap:wrap}
+.tab{border:0;background:none;font:inherit;padding:9px 16px;border-radius:12px 12px 0 0;cursor:pointer;color:var(--mut);font-weight:700}
+.tab.on{background:#fff;color:var(--pd)}
+main{background:#fff;margin:0 22px 22px;border-radius:0 16px 16px 16px;padding:18px;min-height:70vh}
+.pane{display:none}.pane.on{display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+button,.btn{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 13px;cursor:pointer;color:var(--ink);text-decoration:none;font-size:13.5px}
+button.pri{background:var(--p);border-color:var(--p);color:#fff;font-weight:700}
+button.dan{color:var(--bad);border-color:#f3cccc}
+input[type=text],input[type=search],textarea,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--p)}
+.cols{display:grid;grid-template-columns:330px 1fr;gap:18px}
+.list{border:1.5px solid var(--line);border-radius:14px;max-height:68vh;overflow:auto}
+.item{padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover{background:#f7f5ff}.item.on{background:#efeaff}
+.item b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item span{font-size:11.5px;color:var(--mut);direction:ltr;display:inline-block}
+.cat{display:inline-block;background:#efeaff;color:var(--pd);border-radius:6px;padding:0 7px;font-size:11px;margin-inline-start:6px}
+label{display:block;font-weight:700;font-size:12.5px;margin:10px 0 4px;color:#3b3858}
+label small{font-weight:400;color:var(--mut)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{background:#fff8e6;border:1px solid #f3dfaa;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.res{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.res.top{border-color:var(--p)}
+.score{font-family:ui-monospace,monospace;font-size:12px;direction:ltr;display:inline-block;background:#f1f0f7;border-radius:6px;padding:0 6px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;color:#fff}
+.pill.answer{background:var(--ok)}.pill.suggest{background:#e8a317}.pill.fallback{background:var(--bad)}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+pre{background:#f6f5fb;border-radius:10px;padding:10px;font-size:12px;overflow:auto;white-space:pre-wrap}
+.ltr{direction:ltr;text-align:left}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{border:1px solid var(--line);padding:4px 6px;text-align:start;vertical-align:top}
+@media(max-width:860px){.cols,.g2{grid-template-columns:1fr}main{margin:0 8px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>پنل مدیریت سؤالات متداول <small>KB Admin · New Spark Support Bot — static, runs only in your browser</small></h1>
+  <a href="index.html">← دمو / Demo</a> <a href="license-tool.html">ابزار لایسنس / Licenses</a>
+</header>
+<div class="tabs">
+  <button class="tab on" data-p="edit">ویرایش سؤالات · Entries</button>
+  <button class="tab" data-p="import">ورود از اکسل/CSV · Import</button>
+  <button class="tab" data-p="test">تست پاسخ · Test</button>
+  <button class="tab" data-p="config">تنظیمات ظاهر · Config</button>
+  <button class="tab" data-p="export">خروجی · Export</button>
+</div>
+<main>
+  <div class="note">این صفحه هیچ چیزی را روی سرور ذخیره نمی‌کند؛ تغییرات در مرورگر شما (پیش‌نویس) نگه داشته می‌شوند. بعد از ویرایش، از تب «خروجی» فایل <code>kb.json</code> را دانلود و در مخزن جایگزین کنید.
+  <br><span class="ltr" style="display:block">Nothing is saved to a server: edits are kept as a draft in this browser. When done, download <code>kb.json</code> from the Export tab and replace it in the repo.</span></div>
+
+  <!-- EDIT -->
+  <section class="pane on" id="p-edit">
+    <div class="bar">
+      <button class="pri" id="bNew">+ سؤال جدید · New</button>
+      <button id="bReload">بارگذاری از سایت · Load kb.json</button>
+      <label class="btn" style="margin:0;font-weight:400">باز کردن فایل JSON <input type="file" id="fOpen" accept=".json" hidden></label>
+      <span id="stat" style="color:var(--mut);font-size:12.5px"></span>
+    </div>
+    <div class="cols">
+      <div>
+        <input type="search" id="q" placeholder="جستجو… / search…" style="margin-bottom:8px">
+        <div class="list" id="list"></div>
+      </div>
+      <div id="form">
+        <div class="g2">
+          <div><label>شناسه <small>id (english, unique)</small></label><input type="text" id="fId" class="ltr"></div>
+          <div><label>دسته <small>category</small></label><input type="text" id="fCat" class="ltr" list="cats"><datalist id="cats"></datalist></div>
+        </div>
+        <label>سؤال‌ها <small>question variants — one per line, FA and EN mixed (more variants = better matching)</small></label>
+        <textarea id="fQ" rows="6" dir="auto"></textarea>
+        <div class="g2">
+          <div><label>پاسخ فارسی <small>answer (fa) — supports **bold**, [text](https://link), line breaks</small></label><textarea id="fAfa" rows="6" dir="rtl"></textarea></div>
+          <div><label>English answer <small>answer (en)</small></label><textarea id="fAen" rows="6" dir="ltr"></textarea></div>
+        </div>
+        <label>کلمات کلیدی <small>keywords — comma separated (weighted ×2)</small></label>
+        <input type="text" id="fK" dir="auto">
+        <label style="font-weight:400"><input type="checkbox" id="fC"> نمایش دکمه‌های تماس زیر پاسخ · show contact buttons under this answer</label>
+        <div class="bar" style="margin-top:14px">
+          <button class="pri" id="bSave">ذخیره · Save</button>
+          <button class="dan" id="bDel">حذف · Delete</button>
+          <button id="bTestThis">تست همین سؤال · Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPORT -->
+  <section class="pane" id="p-import">
+    <p>از اکسل ستون‌ها را کپی و این‌جا Paste کنید، یا فایل CSV / TSV / JSON انتخاب کنید. ردیف اول می‌تواند عنوان ستون‌ها باشد:</p>
+    <pre>id | category | questions (separate variants with | or ;) | answer_fa | answer_en | keywords</pre>
+    <p style="color:var(--mut);font-size:13px" class="ltr">Paste from Excel/Google Sheets (tab-separated) or choose a CSV/TSV/JSON file. Without a header row, 2 columns are read as <b>question, answer</b>; 3 columns as <b>question, answer_fa, answer_en</b>. Excel .xlsx: use “Save as CSV UTF-8” or just copy-paste the cells.</p>
+    <div class="bar">
+      <label class="btn" style="margin:0;font-weight:400">انتخاب فایل · Choose file <input type="file" id="fImp" accept=".csv,.tsv,.txt,.json" hidden></label>
+      <a class="btn" id="bTpl" href="#">دانلود قالب CSV · CSV template</a>
+      <select id="mode" style="width:auto"><option value="append">افزودن / به‌روزرسانی · merge (same id = update)</option><option value="replace">جایگزینی کامل · replace all</option></select>
+    </div>
+    <textarea id="paste" rows="10" dir="auto" placeholder="Paste here…"></textarea>
+    <div class="bar" style="margin-top:10px"><button id="bPreview">پیش‌نمایش · Preview</button><button class="pri" id="bImport">وارد کردن · Import</button></div>
+    <div id="prev"></div>
+  </section>
+
+  <!-- TEST -->
+  <section class="pane" id="p-test">
+    <div class="bar" style="flex-wrap:nowrap"><input type="text" id="tq" dir="auto" placeholder="یک سؤال مثل مشتری بنویسید… / type a customer question…"><button class="pri" id="bAsk" style="white-space:nowrap">تست · Test</button></div>
+    <div class="bar">آستانه اطمینان · confidence threshold: <input type="range" id="thr" min="0.2" max="0.7" step="0.01" style="width:200px"> <b id="thrV" class="score"></b>
+      <span style="color:var(--mut);font-size:12.5px">(بالای آستانه = پاسخ مستقیم؛ پایین‌تر = پیشنهاد «منظورتان…» و دکمه تماس)</span></div>
+    <div id="tout"></div>
+    <h3 style="margin-top:22px;font-size:15px">تست گروهی · Batch test <small style="font-weight:400;color:var(--mut)">one query per line, optionally <code>query =&gt; expected_id</code></small></h3>
+    <textarea id="batch" rows="6" dir="auto"></textarea>
+    <div class="bar" style="margin-top:8px"><button id="bBatch">اجرا · Run</button></div>
+    <div id="bout"></div>
+  </section>
+
+  <!-- CONFIG -->
+  <section class="pane" id="p-config">
+    <p>نام ربات، پیام خوشامد، رنگ‌ها، لوگو، زبان، دکمه‌های سریع و اطلاعات تماس <span class="ltr">(bot name, greeting, colors, logo, language fa/en/auto, quick replies, contact: phone / whatsapp / email / telegram)</span></p>
+    <textarea id="cfg" rows="24" class="ltr" spellcheck="false" style="font-family:ui-monospace,monospace;font-size:12.5px"></textarea>
+    <div class="bar" style="margin-top:10px"><button class="pri" id="bCfgSave">اعتبارسنجی و ذخیره · Validate & save draft</button><button id="bCfgDl">دانلود config.json</button><button id="bCfgReload">بارگذاری از سایت · Reload</button></div>
+  </section>
+
+  <!-- EXPORT -->
+  <section class="pane" id="p-export">
+    <div class="bar"><button class="pri" id="bDl">دانلود kb.json · Download</button><button id="bCopy">کپی · Copy</button><button id="bCsv">دانلود CSV</button><button class="dan" id="bClear">حذف پیش‌نویس · Clear draft</button></div>
+    <p style="font-size:13px;color:var(--mut)">مراحل انتشار: فایل را در مخزن GitHub (یا پوشه مشتری) جایگزین کنید ← commit ← حدود ۱ تا ۱۰ دقیقه بعد روی همه سایت‌ها فعال می‌شود. <span class="ltr">Publish: replace the file in the GitHub repo (or the client folder) → commit → live everywhere in ~1–10 min.</span></p>
+    <pre id="json" style="max-height:60vh"></pre>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="engine.min.js"></script>
+<script>
+var DKEY = 'nsb_admin_kb', CKEY = 'nsb_admin_cfg';
+var KB = null, CFG = null, cur = null, engine = null, thr = 0.42;
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function saveDraft(){localStorage.setItem(DKEY,JSON.stringify(KB));rebuild()}
+function rebuild(){engine=new NSEngine.Engine(KB,{threshold:thr,synonyms:CFG&&CFG.synonyms});renderList();$('stat').textContent=KB.entries.length+' entries'+(localStorage.getItem(DKEY)?' · draft':'');$('json').textContent=JSON.stringify(KB,null,2);
+  var cats={};KB.entries.forEach(function(e){if(e.category)cats[e.category]=1});$('cats').innerHTML=Object.keys(cats).map(function(c){return'<option value="'+esc(c)+'">'}).join('')}
+function loadRemote(){return fetch('kb.json?v='+Date.now()).then(function(r){return r.json()}).then(function(j){KB=normKB(j);localStorage.removeItem(DKEY);rebuild();select(KB.entries[0]&&KB.entries[0].id);toast('kb.json loaded')})}
+function normKB(j){if(Array.isArray(j))j={meta:{},entries:j};j.meta=j.meta||{};j.entries=(j.entries||[]).map(function(e){return{id:String(e.id||''),category:e.category||'',questions:e.questions||e.q||[],answer:typeof e.answer==='string'?{fa:NSEngine.isFa(e.answer)?e.answer:'',en:NSEngine.isFa(e.answer)?'':e.answer}:(e.answer||{fa:'',en:''}),keywords:e.keywords||[],showContacts:!!e.showContacts}});return j}
+function renderList(){var f=NSEngine.normalize($('q').value);$('list').innerHTML=KB.entries.filter(function(e){return!f||NSEngine.normalize(e.id+' '+e.questions.join(' ')+' '+(e.answer.fa||'')+' '+(e.answer.en||'')).indexOf(f)>=0}).map(function(e){return'<div class="item'+(cur===e.id?' on':'')+'" data-id="'+esc(e.id)+'"><b dir="auto">'+esc(e.questions[0]||'(no question)')+'</b><span>'+esc(e.id)+'</span>'+(e.category?'<span class="cat">'+esc(e.category)+'</span>':'')+'</div>'}).join('')||'<div class="item">—</div>'}
+function select(id){cur=id;var e=KB.entries.find(function(x){return x.id===id});if(!e){['fId','fCat','fQ','fAfa','fAen','fK'].forEach(function(k){$(k).value=''});$('fC').checked=false;renderList();return}
+  $('fId').value=e.id;$('fCat').value=e.category;$('fQ').value=e.questions.join('\n');$('fAfa').value=e.answer.fa||'';$('fAen').value=e.answer.en||'';$('fK').value=e.keywords.join(', ');$('fC').checked=!!e.showContacts;renderList()}
+function slug(s){var x=NSEngine.normalize(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);return x||'q'}
+function uniqueId(base){var id=base,i=2;while(KB.entries.some(function(e){return e.id===id}))id=base+'-'+(i++);return id}
+$('list').onclick=function(e){var it=e.target.closest('.item');if(it&&it.dataset.id)select(it.dataset.id)};
+$('q').oninput=renderList;
+$('bNew').onclick=function(){cur=null;select(null);$('fId').value=uniqueId('new-entry');$('fQ').focus()};
+$('bSave').onclick=function(){var id=$('fId').value.trim();var qs=$('fQ').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  if(!qs.length){toast('حداقل یک سؤال لازم است · add at least one question');return}
+  if(!id)id=uniqueId(slug(qs.find(function(q){return!NSEngine.isFa(q)})||'entry'));
+  if(!$('fAfa').value.trim()&&!$('fAen').value.trim()){toast('پاسخ خالی است · answer is empty');return}
+  var e={id:id,category:$('fCat').value.trim(),questions:qs,answer:{fa:$('fAfa').value.trim(),en:$('fAen').value.trim()},keywords:$('fK').value.split(/[,،]/).map(function(s){return s.trim()}).filter(Boolean)};
+  if($('fC').checked)e.showContacts=true;
+  var idx=KB.entries.findIndex(function(x){return x.id===cur});
+  if(cur!==id&&KB.entries.some(function(x){return x.id===id})){toast('این شناسه تکراری است · duplicate id');return}
+  if(idx>=0)KB.entries[idx]=e;else KB.entries.push(e);cur=id;saveDraft();select(id);toast('ذخیره شد · saved (draft)')};
+$('bDel').onclick=function(){if(!cur||!confirm('Delete '+cur+'?'))return;KB.entries=KB.entries.filter(function(x){return x.id!==cur});cur=null;saveDraft();select(KB.entries[0]&&KB.entries[0].id)};
+$('bTestThis').onclick=function(){showTab('test');$('tq').value=$('fQ').value.split('\n')[0];ask()};
+$('bReload').onclick=function(){if(localStorage.getItem(DKEY)&&!confirm('Discard your draft and load kb.json from the site?'))return;loadRemote()};
+$('fOpen').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){KB=normKB(JSON.parse(t));saveDraft();select(KB.entries[0]&&KB.entries[0].id);toast('file loaded')}).catch(function(e){toast('JSON error: '+e.message)})};
+// tabs
+function showTab(p){document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.p===p)});document.querySelectorAll('.pane').forEach(function(x){x.classList.toggle('on',x.id==='p-'+p)})}
+document.querySelector('.tabs').onclick=function(e){if(e.target.dataset.p)showTab(e.target.dataset.p)};
+// ---- import ----
+function parseDelim(text){text=text.replace(/^\uFEFF/,'');var first=text.split('\n')[0];var d=first.indexOf('\t')>=0?'\t':(first.split(';').length>first.split(',').length?';':',');
+  var rows=[],row=[],f='',q=false;for(var i=0;i<text.length;i++){var c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"'&&f==='')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';if(row.some(function(x){return x.trim()}))rows.push(row);row=[]}else f+=c}
+  row.push(f);if(row.some(function(x){return x.trim()}))rows.push(row);return rows}
+function rowsToEntries(text){text=text.trim();if(!text)return[];if(text[0]==='['||text[0]==='{')return normKB(JSON.parse(text)).entries;
+  var rows=parseDelim(text);var H=rows[0].map(function(h){return NSEngine.normalize(h).replace(/\s+/g,'_')});
+  var known={id:'id',category:'category',cat:'category',questions:'questions',question:'questions',q:'questions',سوال:'questions',سوالها:'questions',answer:'answer',پاسخ:'answer',answer_fa:'answer_fa',پاسخ_فارسی:'answer_fa',answer_en:'answer_en',keywords:'keywords',کلمات_کلیدی:'keywords',دسته:'category'};
+  var hasHeader=H.some(function(h){return known[h]});var map;
+  if(hasHeader){map=H.map(function(h){return known[h]||null});rows=rows.slice(1)}else{map=rows[0].length>=3?['questions','answer_fa','answer_en','keywords']:['questions','answer']}
+  var used={};KB.entries.forEach(function(e){used[e.id]=1});
+  return rows.map(function(r){var o={};map.forEach(function(k,i){if(k)o[k]=(r[i]||'').trim()});
+    var qs=(o.questions||'').split(/\s*[|;\n]\s*/).filter(Boolean);var a={fa:o.answer_fa||'',en:o.answer_en||''};
+    if(o.answer){if(NSEngine.isFa(o.answer))a.fa=a.fa||o.answer;else a.en=a.en||o.answer}
+    var id=o.id||'';if(!id){var b=slug(qs.find(function(q){return!NSEngine.isFa(q)})||qs[0]||'q');if(b==='q')b='faq';id=b;var i=2;while(used[id])id=b+'-'+(i++)}used[id]=1;
+    var e={id:id,category:o.category||'',questions:qs,answer:a,keywords:(o.keywords||'').split(/[,،|]/).map(function(s){return s.trim()}).filter(Boolean)};return e}).filter(function(e){return e.questions.length&&(e.answer.fa||e.answer.en)})}
+var pending=[];
+function preview(){try{pending=rowsToEntries($('paste').value)}catch(e){$('prev').innerHTML='<p style="color:var(--bad)">'+esc(e.message)+'</p>';return}
+  $('prev').innerHTML='<p><b>'+pending.length+'</b> entries ready</p><table><tr><th>id</th><th>category</th><th>questions</th><th>answer fa</th><th>answer en</th></tr>'+pending.slice(0,50).map(function(e){return'<tr><td class="ltr">'+esc(e.id)+'</td><td>'+esc(e.category)+'</td><td dir="auto">'+esc(e.questions.join(' | '))+'</td><td dir="rtl">'+esc(e.answer.fa).slice(0,120)+'</td><td dir="ltr">'+esc(e.answer.en).slice(0,120)+'</td></tr>'}).join('')+'</table>'}
+$('bPreview').onclick=preview;
+$('bImport').onclick=function(){preview();if(!pending.length){toast('nothing to import');return}
+  if($('mode').value==='replace'){if(!confirm('Replace ALL '+KB.entries.length+' entries?'))return;KB.entries=pending}else pending.forEach(function(e){var i=KB.entries.findIndex(function(x){return x.id===e.id});if(i>=0)KB.entries[i]=e;else KB.entries.push(e)});
+  KB.meta.sample=false;saveDraft();toast(pending.length+' imported');pending=[];showTab('edit')};
+$('fImp').onchange=function(){var f=this.files[0];if(f)f.text().then(function(t){$('paste').value=t;preview()})};
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function toCsv(){var c=function(s){s=String(s==null?'':s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return'\uFEFFid,category,questions,answer_fa,answer_en,keywords\n'+KB.entries.map(function(e){return[e.id,e.category,e.questions.join(' | '),e.answer.fa,e.answer.en,e.keywords.join(', ')].map(c).join(',')}).join('\n')}
+$('bTpl').onclick=function(e){e.preventDefault();dl('kb-template.csv','\uFEFFid,category,questions,answer_fa,answer_en,keywords\nshipping-cost,shipping,"هزینه ارسال چقدر است؟ | How much is shipping?","هزینه ارسال ... تومان است.","Shipping costs ...","هزینه ارسال, shipping cost"\n','text/csv')};
+// ---- test ----
+function ask(){var q=$('tq').value.trim();if(!q)return;var r=engine.ask(q);var lang=NSEngine.isFa(q)?'fa':'en';
+  $('tout').innerHTML='<p>نتیجه · result: <span class="pill '+r.type+'">'+r.type+'</span> <span class="score">confidence '+r.score.toFixed(3)+' / threshold '+thr+'</span></p>'+r.results.slice(0,3).map(function(x,i){return'<div class="res'+(i===0?' top':'')+'"><b dir="auto">'+esc(NSEngine.questionFor(x.entry,lang))+'</b> <span class="score">'+esc(x.entry.id)+' · score '+x.score+' · coverage '+x.cov+' · trigram '+x.tri+'</span><div dir="auto" style="margin-top:6px;white-space:pre-wrap">'+esc(NSEngine.pick(x.entry.answer,lang))+'</div></div>'}).join('')+
+  '<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--mut)">analysis</summary><pre>'+esc(JSON.stringify(engine.analyze(q),null,1))+'</pre></details>'}
+$('bAsk').onclick=ask;$('tq').onkeydown=function(e){if(e.key==='Enter')ask()};
+$('thr').value=thr;$('thrV').textContent=thr;$('thr').oninput=function(){thr=+this.value;$('thrV').textContent=thr.toFixed(2);rebuild();if($('tq').value)ask()};
+$('bBatch').onclick=function(){var lines=$('batch').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),ok=0,n=0;
+  $('bout').innerHTML='<table><tr><th>query</th><th>top-1</th><th>score</th><th>type</th><th>expected</th></tr>'+lines.map(function(l){var p=l.split('=>');var q=p[0].trim(),exp=(p[1]||'').trim();var r=engine.ask(q);var top=r.results[0];var good=exp?top.entry.id===exp:null;if(exp){n++;if(good)ok++}
+  return'<tr><td dir="auto">'+esc(q)+'</td><td class="ltr">'+esc(top.entry.id)+'</td><td class="ltr">'+top.score+'</td><td><span class="pill '+r.type+'">'+r.type+'</span></td><td>'+(exp?(good?'✅':'❌ '+esc(exp)):'')+'</td></tr>'}).join('')+'</table>'+(n?'<p><b>'+ok+'/'+n+'</b> correct</p>':'')};
+// ---- config ----
+function loadCfgRemote(){return fetch('config.json?v='+Date.now()).then(function(r){return r.json()}).then(function(j){CFG=j;localStorage.removeItem(CKEY);$('cfg').value=JSON.stringify(j,null,2)})}
+$('bCfgSave').onclick=function(){try{CFG=JSON.parse($('cfg').value);localStorage.setItem(CKEY,JSON.stringify(CFG));if(CFG.threshold){thr=+CFG.threshold;$('thr').value=thr;$('thrV').textContent=thr}rebuild();toast('config OK · saved (draft)')}catch(e){toast('JSON error: '+e.message)}};
+$('bCfgDl').onclick=function(){try{dl('config.json',JSON.stringify(JSON.parse($('cfg').value),null,2))}catch(e){toast('JSON error: '+e.message)}};
+$('bCfgReload').onclick=loadCfgRemote;
+// ---- export ----
+$('bDl').onclick=function(){KB.meta=KB.meta||{};KB.meta.updated=new Date().toISOString().slice(0,10);dl('kb.json',JSON.stringify(KB,null,2))};
+$('bCopy').onclick=function(){navigator.clipboard.writeText(JSON.stringify(KB,null,2)).then(function(){toast('copied')})};
+$('bCsv').onclick=function(){dl('kb.csv',toCsv(),'text/csv')};
+$('bClear').onclick=function(){if(confirm('Clear the local draft?')){localStorage.removeItem(DKEY);localStorage.removeItem(CKEY);loadRemote();loadCfgRemote()}};
+// ---- init ----
+(function(){var c=localStorage.getItem(CKEY);var cp=c?Promise.resolve(JSON.parse(c)).then(function(j){CFG=j;$('cfg').value=JSON.stringify(j,null,2)}):loadCfgRemote();
+  cp.catch(function(){}).then(function(){if(CFG&&CFG.threshold){thr=+CFG.threshold;$('thr').value=thr;$('thrV').textContent=thr}
+  var d=localStorage.getItem(DKEY);if(d){KB=normKB(JSON.parse(d));rebuild();select(KB.entries[0]&&KB.entries[0].id)}else loadRemote().catch(function(){KB={meta:{},entries:[]};rebuild()})});
+  $('batch').value='ارصال رایگان دارین => shipping-cost\nwhere is my order => order-tracking\nرمزمو یادم رفته => account-password\nretrun policy => returns-policy\nهوا فردا چطوره';})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "_note": "SAMPLE config. Replace botName/colors/contacts with the client's own.",
+  "botName": {
+    "fa": "دستیار فروشگاه نمونه",
+    "en": "Sample Shop Bot"
+  },
+  "subtitle": {
+    "fa": "همیشه آنلاین · پاسخ فوری",
+    "en": "Always online · 24/7"
+  },
+  "greeting": {
+    "fa": "سلام! 👋 من دستیار پشتیبانی هستم و ۲۴ ساعته جواب می‌دهم. سؤال‌تان را بنویسید یا یکی از گزینه‌های زیر را بزنید.",
+    "en": "Hi! 👋 I'm the support assistant and I answer 24/7. Type your question or tap one of the options below."
+  },
+  "placeholder": {
+    "fa": "سؤال خود را بنویسید…",
+    "en": "Type your question…"
+  },
+  "language": "auto",
+  "rtl": "auto",
+  "position": "right",
+  "colors": {
+    "primary": "#5B3DF5",
+    "primaryDark": "#3F25C9",
+    "accent": "#FF7A59",
+    "background": "#F6F5FB",
+    "text": "#1C1B29"
+  },
+  "logo": "assets/bot-logo.svg",
+  "launcherIcon": "",
+  "teaser": {
+    "fa": "سؤالی دارید؟ همین الان بپرسید 💬",
+    "en": "Questions? Ask me now 💬"
+  },
+  "teaserDelaySec": 4,
+  "quickReplies": {
+    "fa": [
+      "هزینه ارسال چقدر است؟",
+      "سفارشم کی می‌رسه؟",
+      "شرایط مرجوعی",
+      "روش‌های پرداخت",
+      "تماس با پشتیبانی"
+    ],
+    "en": [
+      "Shipping cost",
+      "When will my order arrive?",
+      "Return policy",
+      "Payment methods",
+      "Contact support"
+    ]
+  },
+  "contact": {
+    "phone": "+989306598875",
+    "whatsapp": "",
+    "email": "yeganehemad8@gmail.com",
+    "telegram": ""
+  },
+  "fallback": {
+    "fa": "متأسفم، پاسخ دقیق این سؤال را پیدا نکردم 🙏 لطفاً سؤال را کوتاه‌تر بپرسید یا با همکاران ما تماس بگیرید:",
+    "en": "Sorry, I couldn't find an exact answer to that 🙏 Try rephrasing it more briefly, or reach our team:"
+  },
+  "suggestTitle": {
+    "fa": "منظورتان یکی از این‌هاست؟",
+    "en": "Did you mean one of these?"
+  },
+  "threshold": 0.42,
+  "synonyms": [],
+  "poweredBy": {
+    "text": "New Spark",
+    "url": "https://test1see21-dot.github.io/newspark-support-bot/"
+  },
+  "llm": {
+    "enabled": false,
+    "endpoint": "",
+    "note": "Optional. See docs/free-llm-mode.md. Never put an API key here."
+  }
+}
