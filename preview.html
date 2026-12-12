@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>پیش‌نمایش ربات مشتری | New Spark</title>
+<link rel="icon" href="assets/bot-logo.svg">
+<style>
+@font-face{font-family:"Vz";src:url("fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Vz",Tahoma,sans-serif;background:#f6f5fb;color:#1C1B29;min-height:100vh;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px}
+h1{font-size:22px;margin-bottom:6px}p{color:#5d5a73}
+.fake{margin-top:24px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(40,20,120,.08)}
+.fake div{height:14px;border-radius:7px;background:#ecebf4;margin:10px 0}.fake div:nth-child(2){width:70%}.fake div:nth-child(3){width:85%}
+code{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:embed;background:#ecebf4;border-radius:6px;padding:0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>پیش‌نمایش ربات مشتری</h1>
+  <p>این صفحه ربات را با سؤال‌ها و ظاهر ذخیره‌شده همین مشتری نشان می‌دهد (فایل‌ها: <code id="f"></code>). تغییرات تازه ممکن است تا چند دقیقه بعد دیده شوند.</p>
+  <div class="fake"><div></div><div></div><div></div><div></div></div>
+</div>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search);
+  function safe(p, def) { p = String(p || def); return /^[a-z0-9._\/-]+\.json$/i.test(p) && p.indexOf('..') < 0 ? p : def; }
+  var kb = safe(Q.get('kb'), 'kb.json'), cfg = safe(Q.get('config'), 'config.json');
+  document.getElementById('f').textContent = kb + ' · ' + cfg;
+  var s = document.createElement('script'); s.src = 'widget.js'; s.defer = true;
+  s.setAttribute('data-license', 'NS-QZSP-T3NK-4WR7'); // internal preview key (only valid on this site)
+  s.setAttribute('data-kb', kb); s.setAttribute('data-config', cfg); s.setAttribute('data-open', 'true');
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

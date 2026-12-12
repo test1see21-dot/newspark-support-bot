@@ -4,8 +4,10 @@
 **چت‌بات پشتیبانی همیشه آنلاین و بدون هزینه برای هر سایتی — فارسی و انگلیسی، راست‌به‌چپ، نصب با یک خط کد.**
 
 - 🔴 Live demo / دمو: https://test1see21-dot.github.io/newspark-support-bot/ (English: `?lang=en`)
-- 🛠 FAQ admin / پنل مدیریت سؤالات: https://test1see21-dot.github.io/newspark-support-bot/admin.html
-- 🔑 License tool / ابزار لایسنس: https://test1see21-dot.github.io/newspark-support-bot/license-tool.html
+- 🔐 **Manager panel / پنل مدیریت (login):** https://test1see21-dot.github.io/newspark-support-bot/manager.html — clients, licenses, per-client FAQ & appearance, saves straight to GitHub
+- 📋 Client subscription status / وضعیت اشتراک مشتری: https://test1see21-dot.github.io/newspark-support-bot/client-status.html
+- 🛠 FAQ admin (legacy, offline) / پنل قدیمی سؤالات: https://test1see21-dot.github.io/newspark-support-bot/admin.html
+- 🔑 License tool (legacy) / ابزار لایسنس قدیمی: https://test1see21-dot.github.io/newspark-support-bot/license-tool.html
 - 💤 Inactive-license preview / نمایش حالت غیرفعال: https://test1see21-dot.github.io/newspark-support-bot/demo-inactive.html
 
 > ⚠️ The shop, prices and policies in the demo and in `kb.json` are a **SAMPLE** (fictional store). Replace them with the client's real FAQ before go-live.
@@ -43,6 +45,11 @@
 - نکته: هرچه حالت‌های مختلف سؤال بیشتری بنویسید (محاوره‌ای، رسمی، انگلیسی) دقت بالاتر می‌رود.
 - پاسخ‌ها از `**پررنگ**`، لینک `[متن](https://...)` و خط جدید پشتیبانی می‌کنند. `"showContacts": true` دکمه‌های تماس را زیر پاسخ نشان می‌دهد.
 - ظاهر (نام ربات، پیام خوشامد، رنگ‌ها، لوگو، زبان، دکمه‌های سریع، اطلاعات تماس، آستانه اطمینان) در `config.json` است و از تب «تنظیمات ظاهر» در پنل هم قابل ویرایش است.
+
+### پنل مدیریت امن (manager.html)
+- ورود با نام کاربری و رمز. در مخزن فقط **هش PBKDF2-SHA256** رمز (`auth.json`) و **توکن GitHub رمزگذاری‌شده با AES-256-GCM** (کلید از رمز عبور) ذخیره می‌شود؛ هیچ رمز یا توکن خوانا در مخزن نیست.
+- ذخیره مستقیم در مخزن با GitHub API (توکن شخصی خود مالک، فقط یک بار وارد می‌شود). حالت آفلاین: فایل‌های تغییرکرده دانلود (ZIP) و دستی آپلود می‌شوند.
+- مشتری‌ها: افزودن (ساخت خودکار کلید + پوشه `clients/<slug>/`)، تمدید، تغییر پلن، لغو/فعال‌سازی، حذف، کد نصب، سؤال‌ها، ورود از اکسل، تست، ظاهر و دکمه‌های تماس، رمز صفحه وضعیت مشتری.
 
 ### صدور / لغو / تمدید لایسنس
 فایل `licenses.json` در همین مخزن منبع اصلی است:
@@ -98,6 +105,11 @@ Put it before `</body>`. WordPress: free plugin "WPCode" / "Insert Headers and F
 3. **Export** `kb.json` and replace it in the repo (GitHub → Add file → Upload → Commit). Live in ~1–10 minutes.
 - Answers support `**bold**`, `[text](https://…)` links and line breaks; `"showContacts": true` adds contact buttons under an answer.
 - Look & feel (bot name, greeting, colors, logo, language `fa|en|auto`, RTL, quick replies, contacts, threshold, extra synonym groups) lives in `config.json` (also editable in the admin **Config** tab).
+
+### Secure manager panel (manager.html)
+- Username + password login. The repo holds only a **PBKDF2-SHA256 hash** (`auth.json`) and the owner's GitHub token **encrypted with AES-256-GCM** (key derived from the password). No plaintext secrets.
+- Writes go straight to the repo through the GitHub contents API; offline mode downloads the changed files (ZIP) for manual upload.
+- Clients: add (auto key + `clients/<slug>/` files), extend, change plan, revoke/reactivate, delete, embed snippet, per-client FAQ editor, Excel/CSV import, test box, appearance & contact buttons, client status-page password.
 
 ### Issue / revoke / extend a license
 `licenses.json` (in this repo) is the source of truth. Entry: `{key, client, allowed_domains, plan: trial|monthly|permanent, expires (ISO 8601), active}`.

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>وضعیت اشتراک ربات پشتیبانی | New Spark</title>
+<link rel="icon" href="assets/bot-logo.svg">
+<style>
+@font-face{font-family:"Vz";src:url("fonts/Vazirmatn-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Vz",Tahoma,sans-serif;background:radial-gradient(circle at 30% 20%,#e9e4ff,transparent 60%),#f6f5fb;color:#1C1B29;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;line-height:1.8;font-size:14.5px}
+.box{background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(40,20,120,.12);padding:28px 30px;width:100%;max-width:440px}
+h1{font-size:19px;display:flex;gap:10px;align-items:center}h1 img{width:34px}
+p.sub{color:#6b6880;font-size:13px;margin-bottom:8px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+input{font:inherit;border:1.5px solid #e6e3f3;border-radius:10px;padding:8px 10px;width:100%;direction:ltr;text-align:left}
+input:focus{outline:0;border-color:#5B3DF5}
+button{font:inherit;width:100%;margin-top:16px;background:#5B3DF5;color:#fff;border:0;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+button[disabled]{opacity:.6}
+.err{background:#fde8e8;color:#8f1d1d;border-radius:10px;padding:8px 12px;margin-top:12px;font-size:13.5px}
+.res{margin-top:16px;border:1.5px solid #e6e3f3;border-radius:14px;padding:14px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #eee}.row:last-child{border:0}
+.mono{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:embed}
+.badge{border-radius:999px;padding:0 10px;font-size:12.5px;font-weight:700}.ok{background:#d9f7e7;color:#0b6b3a}.bad{background:#fde0e0;color:#a32020}.warn{background:#fff1d6;color:#8a5a00}
+.hide{display:none}
+</style>
+</head>
+<body>
+<form class="box" id="f">
+  <h1><img src="assets/bot-logo.svg" alt="">وضعیت اشتراک ربات پشتیبانی</h1>
+  <p class="sub">کلید لایسنس و رمزی را که نیو اسپارک برایتان فرستاده وارد کنید.</p>
+  <label for="k">کلید لایسنس</label><input id="k" placeholder="NS-XXXX-XXXX-XXXX" autocomplete="username" spellcheck="false" required>
+  <label for="p">رمز</label><input id="p" type="password" autocomplete="current-password" required>
+  <button id="b" type="submit">نمایش وضعیت</button>
+  <div id="e" class="err hide"></div>
+  <div id="r" class="res hide"></div>
+  <p class="sub" style="margin-top:14px">برای تمدید یا پشتیبانی: نیو اسپارک — <span class="mono">+98 930 659 8875</span></p>
+</form>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, enc = new TextEncoder();
+  function unb64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  async function verify(pw, rec) {
+    var k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+    var h = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(rec.salt), iterations: rec.iterations }, k, 256)), t = unb64(rec.hash), d = h.length ^ t.length;
+    for (var i = 0; i < h.length && i < t.length; i++) d |= h[i] ^ t[i]; return d === 0;
+  }
+  function lock() { try { return JSON.parse(localStorage.getItem('nss_lock')) || { n: 0, u: 0 }; } catch (e) { return { n: 0, u: 0 }; } }
+  var PLAN = { trial: 'آزمایشی', monthly: 'ماهانه', permanent: 'دائمی' };
+  $('f').onsubmit = async function (ev) {
+    ev.preventDefault(); $('e').classList.add('hide'); $('r').classList.add('hide');
+    var L = lock(); if (L.u > Date.now()) { $('e').textContent = Math.ceil((L.u - Date.now()) / 1000) + ' ثانیه دیگر دوباره امتحان کنید.'; $('e').classList.remove('hide'); return; }
+    var key = $('k').value.trim().toUpperCase(), pw = $('p').value; $('b').disabled = true;
+    try {
+      var data = await (await fetch('licenses.json?v=' + Date.now(), { cache: 'no-store' })).json();
+      var l = (data.licenses || []).find(function (x) { return x.key === key && !x.internal; });
+      var ok = l && l.status_pw && await verify(pw, l.status_pw);
+      if (!ok) { L.n++; if (L.n >= 3) L.u = Date.now() + Math.min(30000 * Math.pow(2, L.n - 3), 900000); localStorage.setItem('nss_lock', JSON.stringify(L)); $('e').textContent = 'کلید یا رمز اشتباه است.'; $('e').classList.remove('hide'); return; }
+      localStorage.removeItem('nss_lock');
+      var exp = l.plan === 'permanent' ? null : Date.parse(l.expires), days = exp ? Math.ceil((exp - Date.now()) / 86400000) : null;
+      var st = l.active !== true ? ['غیرفعال', 'bad'] : (exp && exp < Date.now()) ? ['منقضی شده', 'bad'] : (days != null && days <= 5) ? ['فعال — رو به اتمام', 'warn'] : ['فعال', 'ok'];
+      function row(a, b) { return '<div class="row"><b>' + a + '</b><span>' + b + '</span></div>'; }
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      $('r').innerHTML = row('مشتری', esc(l.client)) + row('وضعیت', '<span class="badge ' + st[1] + '">' + st[0] + '</span>') + row('پلن', PLAN[l.plan] || esc(l.plan)) +
+        row('اعتبار تا', l.plan === 'permanent' ? 'دائمی' : '<span class="mono">' + esc(String(l.expires).slice(0, 10)) + '</span>') +
+        (days != null ? row('روز باقی‌مانده', '<span class="mono">' + Math.max(0, days) + '</span>') : '') + row('دامنه‌ها', '<span class="mono">' + esc((l.allowed_domains || []).join(', ')) + '</span>');
+      $('r').classList.remove('hide');
+    } catch (e) { $('e').textContent = 'خطا در دریافت اطلاعات. اتصال اینترنت را بررسی کنید.'; $('e').classList.remove('hide'); }
+    finally { $('b').disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>
